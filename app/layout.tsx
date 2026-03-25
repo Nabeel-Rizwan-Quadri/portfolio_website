@@ -1,6 +1,7 @@
 import './globals.css';
 import { Roboto_Serif } from 'next/font/google';
 import Footer from './components/Footer';
+import ThemeRegistry from './ThemeRegistry';
 
 const robotoSerif = Roboto_Serif({
   subsets: ['latin'],
@@ -22,8 +23,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={robotoSerif.variable}>
       <body>
-        {children}
-        <Footer />
+        <ThemeRegistry>
+          {children}
+          <Footer />
+        </ThemeRegistry>
       </body>
     </html>
   );

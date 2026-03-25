@@ -16,58 +16,50 @@ import { motion, useAnimation } from 'framer-motion';
 const testimonialData = [
   {
     id: 1,
-    name: "Hamza Malik",
-    title: "Flutter App Developer",
-    company: "Mobile Apps Development",
-    quote: "nabeel is a very enthusiastic developer having expertise in mobile app development using flutter. Being a Pro developer he is willing to complete complex tasks in the said time and he is always available for new challenges. Strongly recommend this developer.",
-    avatar: "",
-    category: "mobile"
-  },
-  {
-    id: 2,
-    name: "Muhammad Atif Taimur",
-    title: "Digital Marketer - Google Premier Partner",
-    company: "Google Ads Strategist",
-    quote: "I am delighted to recommend Nabeel Rizwan for their exceptional skills and dedication as a Flutter Developer. If you're looking for a mobile application software developer who can turn your dream tech product into a reality, look no further than Nabeel Rizwan.",
-    avatar: "",
-    category: "flutter"
-  },
-  {
-    id: 3,
-    name: "Muhammad Umair Danish",
-    title: "Ph.D. Electrical and Computer Engineering",
-    company: "Deep Neural Nets & ML Research",
-    quote: "It was a pleasure having Nabeel as an undergraduate intern on my team. During his time with us, he was entrusted with the responsibility of creating a database for academic purposes. He was not only good at what he did but also punctual in meeting deadlines. I highly recommend Nabeel for any future endeavors.",
-    avatar: "",
-    category: "database"
-  },
-  {
-    id: 4,
-    name: "Sarah Johnson",
+    name: "Allan Zimmermann",
     title: "CTO",
-    company: "EduTech Innovations",
-    quote: "The learning management system Yasan developed for us has transformed how we deliver educational content. The UI is intuitive and engagement metrics have increased by 45%.",
+    company: "OpenIAP | EuSopht",
+    quote: "I am delighted to recommend Nabeel Rizwan for their exceptional skills and dedication as a Flutter Developer. If you're looking for a mobile application software developer who can turn your dream tech product into a reality, look no further than Nabeel Rizwan.",
     avatar: "",
     category: "fullstack"
   },
-  {
-    id: 5,
-    name: "Michael Chen",
-    title: "Founder",
-    company: "GreenStart Solutions",
-    quote: "From concept to launch in just 6 weeks. The MVP Yasan built for us helped secure our seed funding round and gave us a solid foundation to build upon.",
+   {
+    id: 2,
+    name: "Muhammad Owais Akbar",
+    title: "Managing Director",
+    company: "EuSopht",
+    quote: "I had the pleasure of working with Nabeel for over a year at EuSopht, where he consistently stood out for his ability to quickly adapt to new technologies and stay ahead in the software and AI space. Curious, proactive, and always exploring better approaches, he was a valuable contributor across projects. I’d gladly recommend him to any team looking for a capable, fast-learning engineer who thrives in dynamic environments.",
     avatar: "",
     category: "saas"
   },
   {
-    id: 6,
-    name: "David Miller",
-    title: "CEO",
-    company: "HealthTech Solutions",
-    quote: "Yasan's approach to our healthcare platform redesign was transformative. He understood our users' needs perfectly and delivered a solution that exceeded our expectations.",
+    id: 3,
+    name: "Simon Geiser",
+    title: "Co-Founder/CEO OpenIAP | xJ.P. Morgan",
+    company: "OpenIAP",
+    quote: "I’ve worked with Nabeel twice, and he’s consistently impressed me—leading development on a complex AI platform and later helping rebuild a large Angular app into Svelte while contributing across our backend and Rust-based systems. He learns fast, never repeats mistakes, and offers feedback that truly adds value. Nabeel is the kind of developer who makes the whole team better just by being there.",
     avatar: "",
-    category: "healthcare"
-  }
+    category: "fullstack"
+  },
+ {
+    id: 4,
+    name: "Bilal Mehfooz",
+    title: "Frontend Developer",
+    company: "World Home Development",
+    quote: "Nabeel is very good at backend development with Node.js. He writes clean and well-organized code and follows best practices. His work is reliable, easy to understand, and helps the whole team build better systems.",
+    avatar: "",
+    category: "backend"
+  },
+  {
+    id: 5,
+    name: "Mohsin Javed",
+    title: "Full Stack Software Developer",
+    company: "EuSopht",
+    quote: "Nabeel significantly improved our database performance by optimizing MongoDB and SQL queries, reducing load times by up to 3x. His ability to identify bottlenecks and implement efficient solutions had an immediate impact on system responsiveness and overall performance.",
+    avatar: "",
+    category: "database"
+  },
+  
 ];
 
 // Component for a single testimonial card
@@ -98,10 +90,12 @@ const TestimonialCard = ({ testimonial, index }: { testimonial: typeof testimoni
       initial={{ opacity: 0, y: 50 }}
       animate={controls}
       transition={{ duration: 0.8, ease: "easeOut" }}
+      style={{ height: '100%' }}
     >
       <Box
         sx={{
-          height: 320, // Fixed height for all cards
+          height: '100%',
+          minHeight: 320,
           p: 4,
           borderRadius: '12px',
           backgroundColor: 'rgba(255, 255, 255, 0.05)',
@@ -128,10 +122,6 @@ const TestimonialCard = ({ testimonial, index }: { testimonial: typeof testimoni
             fontSize: '1.05rem',
             lineHeight: 1.6,
             fontFamily: 'var(--font-roboto-serif)',
-            overflow: 'hidden',
-            display: '-webkit-box',
-            WebkitLineClamp: 5,
-            WebkitBoxOrient: 'vertical',
           }}
                   >
             &quot;{testimonial.quote}&quot;
@@ -198,11 +188,10 @@ const TestimonialCard = ({ testimonial, index }: { testimonial: typeof testimoni
 // Tab categories for filtering testimonials
 const tabCategories = [
   { label: 'All', value: 'all' },
-  { label: 'Mobile Dev', value: 'mobile' },
-  { label: 'Flutter', value: 'flutter' },
-  { label: 'Full-Stack', value: 'fullstack' },
   { label: 'SaaS', value: 'saas' },
-  { label: 'Database', value: 'database' }
+  { label: 'Full-Stack', value: 'fullstack' },
+  { label: 'Database', value: 'database' },
+  { label: 'Backend', value: 'backend' }
 ];
 
 const TestimonialsSection = () => {
@@ -336,9 +325,9 @@ const TestimonialsSection = () => {
         </Box>
         
         {/* Testimonials Grid - 3 columns on desktop, 1 on mobile */}
-        <Grid container spacing={3}>
+        <Grid container spacing={3} alignItems="stretch">
           {filteredTestimonials.map((testimonial, index) => (
-            <Grid item xs={12} md={4} key={testimonial.id}>
+            <Grid item xs={12} md={4} key={testimonial.id} sx={{ display: 'flex' }}>
               <TestimonialCard testimonial={testimonial} index={index} />
             </Grid>
           ))}

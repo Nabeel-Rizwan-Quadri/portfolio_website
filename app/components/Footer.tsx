@@ -15,7 +15,6 @@ import Link from 'next/link';
 
 // Match exactly with the sections array in page.tsx
 const navigationItems = [
-  { title: 'Projects', href: '#projects' },
   { title: 'Testimonials', href: '#testimonials' },
   { title: 'Skills', href: '#skills' },
   { title: 'FAQ', href: '#faq' },
@@ -148,7 +147,7 @@ const Footer = () => {
                 }}
                 aria-label="Email"
                 component="a"
-                href="mailto:mr.nabeelrizwan@gmail.com"
+                href="mailto:nabeelrizwanofficial@gmail.com"
               >
                 <EmailIcon />
               </IconButton>
@@ -208,7 +207,7 @@ const Footer = () => {
               </Typography>
               <Typography 
                 component="a"
-                href="mailto:mr.nabeelrizwan@gmail.com" 
+                href="mailto:nabeelrizwanofficial@gmail.com" 
                 sx={{ 
                   color: 'rgba(255, 255, 255, 0.7)',
                   display: 'block',
@@ -220,7 +219,7 @@ const Footer = () => {
                   }
                 }}
               >
-              mr.nabeelrizwan@gmail.com
+              nabeelrizwanofficial@gmail.com
               </Typography>
               <Typography 
                 component="a"

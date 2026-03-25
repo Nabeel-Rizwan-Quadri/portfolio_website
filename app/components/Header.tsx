@@ -18,7 +18,6 @@ import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 
 const sections = [
-  { title: 'Projects', href: '#projects' },
   { title: 'Testimonials', href: '#testimonials' },
   { title: 'Skills', href: '#skills' },
   { title: 'FAQ', href: '#faq' },
