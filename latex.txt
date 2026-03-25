@@ -13,7 +13,7 @@
 % Personal data
 \name{Nabeel Rizwan}{Quadri}
 \phone[mobile]{(+49) 15211314543}
-\email{mr.nabeelrizwan@outlook.com}
+\email{nabeelrizwanofficial@gmail.com}
 \homepage{nabeelrizwan.netlify.app}
 \social[linkedin]{nabeel-rizwan-quadri}
 \address{Cottbus/Berlin, Germany (Schengen Visa)}{}{}

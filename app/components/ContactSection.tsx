@@ -75,7 +75,7 @@ const ContactSection = () => {
   const [showEmail, setShowEmail] = useState(false);
   const [copySuccess, setCopySuccess] = useState(false);
   const emailRef = useRef(null);
-  const EMAIL_ADDRESS = "mr.nabeelrizwan@gmail.com";
+  const EMAIL_ADDRESS = "nabeelrizwanofficial@gmail.com";
 
   
   useEffect(() => {

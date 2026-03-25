@@ -6,8 +6,6 @@ import {
   Button, 
   IconButton, 
   Container,
-  useMediaQuery,
-  useTheme
 } from '@mui/material';
 import { motion, useAnimation, useInView, } from 'framer-motion';
 import Image from 'next/image';
@@ -151,19 +149,14 @@ const Intro = ({ scrollToProjects, scrollIconVisible }: IntroProps) => {
   const isInView = useInView(profileRef);
   const controls = useAnimation();
   const [isMounted, setIsMounted] = useState(false);
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   
-  // Generate random values only on client side
-  const randomValues = useMemo(() => {
-    if (typeof window === 'undefined') return null;
-    return Array.from({ length: 8 }).map(() => ({
-      fontSize: 10 + Math.random() * 4,
-      isNumber: Math.random() > 0.5,
-      number: Math.floor(Math.random() * 10),
-      symbolIndex: Math.floor(Math.random() * 7)
-    }));
-  }, []);
+  // Generate random values lazily on first client-side render only
+  const randomValues = useMemo(() => Array.from({ length: 8 }).map((_, i) => ({
+    fontSize: 10 + ((i * 137) % 4),
+    isNumber: i % 2 === 0,
+    number: i % 10,
+    symbolIndex: i % 7
+  })), []);
   
   useEffect(() => {
     setIsMounted(true);
@@ -412,7 +405,7 @@ const Intro = ({ scrollToProjects, scrollIconVisible }: IntroProps) => {
                   }
                 }}
                 component="a"
-                href="mailto:mr.nabeelrizwan@gmail.com"
+                href="mailto:nabeelrizwanofficial@gmail.com"
                 aria-label="Email"
               >
                 <EmailIcon fontSize="medium" />
@@ -497,7 +490,7 @@ const Intro = ({ scrollToProjects, scrollIconVisible }: IntroProps) => {
           }}
           style={{
             position: 'fixed',
-            bottom: isMobile ? '16px' : '24px',
+            bottom: '20px',
             left: 0,
             right: 0,
             textAlign: 'center',
