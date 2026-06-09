@@ -421,7 +421,7 @@ const Intro = ({ scrollToProjects, scrollIconVisible }: IntroProps) => {
             width: { xs: '100%', md: '50%' },
             display: 'flex',
             justifyContent: { xs: 'center', md: 'flex-end' },
-            alignItems: 'flex-start',
+            alignItems: 'center',
             height: { xs: 'auto', md: '100%' },
             mt: { xs: 4, md: 0 },
             mb: { xs: 4, md: 0 },
@@ -434,6 +434,7 @@ const Intro = ({ scrollToProjects, scrollIconVisible }: IntroProps) => {
               height: '100%', 
               transformStyle: 'preserve-3d',
               display: 'flex',
+              alignItems: 'center',
             }}
             initial={{ opacity: 0, x: 50, rotateY: 15 }}
             animate={{ 
@@ -454,25 +455,79 @@ const Intro = ({ scrollToProjects, scrollIconVisible }: IntroProps) => {
           >
             <Box 
               sx={{
-                width: { xs: '280px', sm: '320px', md: '480px' },
-                height: { xs: '280px', sm: '320px', md: '560px' },
+                width: { xs: '180px', sm: '220px', md: '360px' },
+                height: { xs: '180px', sm: '220px', md: '360px' },
                 position: 'relative',
-                borderRadius: '12px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderRadius: '50%',
                 overflow: 'hidden',
-                boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-                '&::before': {
-                  content: '""',
-                  position: 'absolute',
-                  inset: 0,
-                  borderRadius: '12px',
-                  padding: '1px',
-                  background: 'transparent',
-                  WebkitMask: 'unset',
-                  mask: 'unset',
-                }
+                background: 'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.12), rgba(255,255,255,0.04) 42%, rgba(255,255,255,0.02) 100%)',
+                border: '1px solid rgba(255, 255, 255, 0.16)',
+                boxShadow: '0 24px 60px rgba(0, 0, 0, 0.35)',
+                mx: { xs: 'auto', md: 0 },
               }}
             >
-              <ProfileImage imageUrl="/dp.jpeg" />
+              <motion.div
+                animate={{ rotateY: [0, 18, 0, -18, 0] }}
+                transition={{
+                  duration: 8,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  borderRadius: '50%',
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  transformStyle: 'preserve-3d',
+                }}
+              />
+
+              <motion.div
+                animate={{ rotateY: [0, -18, 0, 18, 0], scale: [1, 1.03, 1] }}
+                transition={{
+                  rotateY: {
+                    duration: 8,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  },
+                  scale: {
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  },
+                }}
+                style={{
+                  width: '78%',
+                  height: '78%',
+                  borderRadius: '50%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background: 'rgba(255, 255, 255, 0.04)',
+                  backdropFilter: 'blur(8px)',
+                  border: '1px solid rgba(255, 255, 255, 0.12)',
+                  transformStyle: 'preserve-3d',
+                }}
+              >
+                <Typography
+                  variant="h2"
+                  sx={{
+                    fontFamily: 'var(--font-roboto-serif)',
+                    fontWeight: 700,
+                    letterSpacing: '0.12em',
+                    lineHeight: 1,
+                    color: '#fff',
+                    textShadow: '0 0 24px rgba(255,255,255,0.22)',
+                    fontSize: { xs: '3.6rem', sm: '4.4rem', md: '5.6rem' },
+                    transform: 'translateX(0.08em)',
+                  }}
+                >
+                  NR
+                </Typography>
+              </motion.div>
             </Box>
           </motion.div>
         </Box>

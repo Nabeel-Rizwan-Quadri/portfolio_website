@@ -19,7 +19,15 @@ const testimonialData = [
     name: "Allan Zimmermann",
     title: "CTO",
     company: "OpenIAP | EuSopht",
-    quote: "I am delighted to recommend Nabeel Rizwan for their exceptional skills and dedication as a Flutter Developer. If you're looking for a mobile application software developer who can turn your dream tech product into a reality, look no further than Nabeel Rizwan.",
+    quote: `I've worked with Nabeel twice now, and both times he's impressed me.
+
+First at EuSopht, where he was lead developer on an AI platform pulling knowhow out of CRM data, helping companies understand how they stack up against competitors and who their real customers actually are. Big scope, and he handled it well.
+
+That was enough for me to bring him on at OpenIAP ApS. He helped us rewrite a large, messy Angular app into Svelte 5, while also keeping our TypeScript/MongoDB backend moving. Later he got his hands dirty on a serverless platform we were building in Rust.
+
+He always take notes. Never asked the same question twice. When I gave him feedback, he actually learned and changed. Fast. And when he has feedback for me, he was right. You learn to listen to Nabeel.
+
+He's one of those people who makes a team better just by being in it.`,
     avatar: "",
     category: "fullstack"
   },
@@ -28,7 +36,7 @@ const testimonialData = [
     name: "Muhammad Owais Akbar",
     title: "Managing Director",
     company: "EuSopht",
-    quote: "I had the pleasure of working with Nabeel for over a year at EuSopht, where he consistently stood out for his ability to quickly adapt to new technologies and stay ahead in the software and AI space. Curious, proactive, and always exploring better approaches, he was a valuable contributor across projects. I’d gladly recommend him to any team looking for a capable, fast-learning engineer who thrives in dynamic environments.",
+    quote: "I worked with Nabeel for over a year at EuSopht, where he consistently stood out for his ability to quickly adapt to new technologies and stay ahead in the software and AI space. Curious, proactive, and always exploring better approaches, he was a valuable contributor across projects. I’d gladly recommend him to any team looking for a capable, fast-learning engineer who thrives in dynamic environments.",
     avatar: "",
     category: "saas"
   },
@@ -37,7 +45,9 @@ const testimonialData = [
     name: "Simon Geiser",
     title: "Co-Founder/CEO OpenIAP | xJ.P. Morgan",
     company: "OpenIAP",
-    quote: "I’ve worked with Nabeel twice, and he’s consistently impressed me—leading development on a complex AI platform and later helping rebuild a large Angular app into Svelte while contributing across our backend and Rust-based systems. He learns fast, never repeats mistakes, and offers feedback that truly adds value. Nabeel is the kind of developer who makes the whole team better just by being there.",
+    quote: `I had the pleasure of working with Nabeel for over a year at OpenIAP (Tidedge). Nabeel stands out for his ability to quickly adapt to new technologies and stay ahead of trends in the software and AI space. He is always curious, proactive in learning, and not afraid to explore new tools or approaches. This mindset made him a valuable contributor to many projects, and his can-do attitude makes working with him a true pleasure.
+
+I would gladly recommend Nabeel to any team looking for a capable engineer who is eager to learn, adapt, and contribute in fast-moving technical environments.`,
     avatar: "",
     category: "fullstack"
   },
